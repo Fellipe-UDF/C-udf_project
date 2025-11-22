@@ -1,0 +1,120 @@
+#include <stdio.h>
+struct Tarefa{ //estrutura correspondente as informações da tarefa
+    char Ttask[50] ; //setas as variaveis da struct.
+    char Dtask[50] ;
+    int prio, data;
+};
+struct Tarefa T1[100];  //nome e quantidade de tarefas possiveis de serem adicionadas na array
+int creattask() { //modulo referente a criação da tarefa
+    int a;
+    printf("Insira o id da tarefa (entre 0-100) ");   
+  scanf("%d", &a);  //Id para ser possivel procurar essa tarefa em especifico em outras funções
+     if(T1[a].prio!=0){ //verifica se ja existe uma tarefa com esse id, para não criar uma nova por cima
+        printf("Tarefa ja existente com esse ID\n\n");
+    }else{
+    printf("Insira o titulo da tarefa ");   
+  scanf("%s", &T1[a].Ttask);  //guarda a informação de titulo
+   printf("Insira a descrição da tarefa, não use espaços, coloque um  -   no lugar: ");    
+ scanf("%s", &T1[a].Dtask); //Guarda a informação da descrição da tarefa, estava tendo um bug na repetição do loop no caso em que o espaço podia ser aceito
+ printf("Qual é a prioridade?/ 1- para alta/ 2- para média/ 3- para baixa ");
+  scanf("%d", &T1[a].prio); //guarda a informação de prioridade
+  if(T1[a].prio<1 || T1[a].prio>3){
+     do{
+      printf("Insira um valor valido para a prioridade!\n");
+      printf("Qual é a prioridade?/ 1- para alta/ 2- para média/ 3- para baixa ");
+      scanf("%d", &T1[a].prio); //caso o usuario informe um valor fora do pré estabelecido o faz informar um valor novamente
+      }while(T1[a].prio<1 || T1[a].prio>3);
+      printf("Quantos dias faltam para entregar a tarefa? ");
+      scanf("%d", &T1[a].data);
+  }else{
+  printf("Quantos dias faltam para entregar a tarefa? ");
+  scanf("%d", &T1[a].data);  //guarda a informação de prazo
+    }
+    }
+}
+int showtask(){ //modulo referente a mostrar a tarefa desejada
+    int a;
+    printf("Insira o id da tarefa \n");   
+  scanf("%d", &a);  //id da tarefa informado anteriormente sendo usado para chama-la
+    if(T1[a].prio==0){
+        printf("Tarefa não existe\n\n"); //verifica se tem uma tarefa registrada nesse id
+    }else{
+    printf("\n Id: %d, %s \n %s, de prioridade %d, faltando %d dias de prazo\n\n", a, T1[a].Ttask, T1[a].Dtask, T1[a].prio, T1[a].data); //aqui mostra todas as informações coletadas sobre a tarefa
+    if(T1[a].data<=0){
+        printf("Seu prazo venceu!!, "); //verifica se o prazo venceu e da uma mensagem
+    }
+    if(T1[a].prio==1 && T1[a].data<=0){
+        printf("Era uma tarefa de alta prioridade, se atente mais!!\n\n");
+    }
+    if(T1[a].prio==2 && T1[a].data<=0){
+        printf("Era uma tarefa de prioridade média, não esqueça na proxima!!\n\n"); //dão uma mensagem personalidade caso a tarefa tenha vencido com base na sua prioridade
+    }
+    if(T1[a].prio==3 && T1[a].data<=0){
+        printf("Era uma tarefa de baixa prioridade, não se preucupe tanto\n\n");
+}
+}
+}
+int edittask() { 
+    int a;
+     printf("Insira o id da tarefa que quer editar ");   
+  scanf("%d", &a);  //id da tarefa informado anteriormente sendo usado para chama-la
+  if(T1[a].prio==0){
+        printf("Tarefa não existe\n\n"); //verifica se existe uma tarefa registrada id
+    }else{
+    printf("Insira o novo titulo da tarefa ");   
+  scanf("%s", &T1[a].Ttask);  //guarda a informação do novo de titulo
+   printf("Insira a nova descrição da tarefa ");    
+ scanf("%s", &T1[a].Dtask); //Guarda a informação da nova descrição da tarefa, estava tendo um bug na repetição do loop no caso em que o espaço podia ser aceito
+ printf("Qual é a nova prioridade?/ 1- para alta/ 2- para média/ 3- para baixa ");
+  scanf("%d", &T1[a].prio); //guarda a informação da nova prioridade
+  printf("Quantos dias faltam para entregar a tarefa? ");
+  scanf("%d", &T1[a].data);  //guarda a informação de prazo
+    }
+}
+int delettask() { 
+    int a;
+    printf("Qual tarefa deseja excluir? informe o ID \n");
+  scanf("%d", &a); //id da tarefa informado anteriormente sendo usado para chama-la
+  if(T1[a].prio==0){
+      printf("Não existe tarefa com esse id para ser excluida");
+      }else{ //verifica se existe uma tarefa registrada nesse id
+  T1[a].prio=0; //uso a variavel de prioridade para dar como inexistente ou existente uma tarefa, invés de limpar todas as variaveis
+  if(T1[a].prio==0){ //verifica se a variavel foi de fato alterada
+  printf("Tarefa excluida!! \n");
+}else{
+    printf("Não foi possivel excluir a tarefa \n");
+}
+}
+}
+int option(int (*func)()) { //função de callback
+  func();
+}
+int main() {
+    int es, f=1; //variavel usada para escolha do menu e fim do mesmo
+    do{ //loop infinito para repetir as opções
+        printf("\n\nque operação quer realizar?\n 1-Para criar tarefa  2-Para ver tarefa  3-Para editar tarefa  4-Para Excluir tarefa  5-Para finalizar programa  \n");
+        scanf("%d", &es);
+  switch(es){
+      case 1:
+   option(creattask);
+    break;
+    case 2:
+   option(showtask); //todas as funções sendo apresentadas em um "menu"
+    break;
+    case 3:
+   option(edittask);
+    break;
+    case 4:
+   option(delettask);
+    break;
+    case 5:
+   f=2;
+    break;
+    default:
+      printf("\n\nNão a uma operação com essa númeração"); //caso escolha algum número além da quantia determinada
+  }
+    }while(f==1);
+    printf("programa encerado"); //mensagem final do programa
+  return 0;
+  
+}
